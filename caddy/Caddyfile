@@ -1,0 +1,15 @@
+{
+	email nikola7@live.at
+}
+
+salon.duftra.com {
+	encode zstd gzip
+
+	reverse_proxy frontend:3001
+}
+
+api.salon.duftra.com {
+	encode zstd gzip
+
+	reverse_proxy backend:8080	
+}

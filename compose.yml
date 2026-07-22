@@ -1,0 +1,64 @@
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - public
+      - internal
+
+  frontend:
+    image: ghcr.io/nikolardlvc/bukit-frontend:0.0.1
+    container_name: bukit-webapp
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    expose:
+      - "3001"
+    networks:
+      - internal
+
+  backend:
+    image: ghcr.io/nikolardlvc/bukitai:0.0.1
+    container_name: bukit-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      PORT: 8080
+    expose:
+      - "8080"
+    depends_on:
+      - postgres
+    networks:
+      - internal
+
+  postgres:
+    image: postgres
+    container_name: bukit-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+    volumes:
+      - bukit-data:/var/lib/postgresql/data
+    networks:
+      - internal
+
+networks:
+  public:
+  internal:
+
+volumes:
+  caddy_config:
+  bukit-data:
