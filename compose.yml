@@ -45,7 +45,7 @@ services:
       - internal
 
   postgres:
-    image: postgres
+    image: postgres:16.14
     container_name: bukit-postgres
     environment:
       POSTGRES_USER: postgres
