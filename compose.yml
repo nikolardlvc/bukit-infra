@@ -45,11 +45,12 @@ services:
       - internal
 
   postgres:
-    image: postgres:16.14
+    image: postgres:16-alpine
     container_name: bukit-postgres
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: example
+      POSTGRES_DB: bukit
+      POSTGRES_USER: bukit
+      POSTGRES_PASSWORD: bukit
     volumes:
       - bukit-data:/var/lib/postgresql/data
     networks:
